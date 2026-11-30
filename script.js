@@ -1,5 +1,5 @@
 // ============================================================
-//  জামালপুর সেন্ট্রাল হাসপাতাল — MediMap | script.js
+//  জামালপুর সেন্ট্রাল হাসপাতাল - MediMap | script.js
 //  Search, body-part / department / disease / doctor navigation.
 //  Data comes from data.js (no changes needed there).
 //
@@ -95,7 +95,7 @@ function buildStatsBar() {
     </div>`).join("");
 }
 
-// Popular searches — only terms that really exist in the data are shown
+// Popular searches - only terms that really exist in the data are shown
 function buildSuggestions() {
   const terms = ["মাথাব্যথা", "ডায়াবেটিস", "জ্বর", "হাঁপানি", "কিডনি", "পাথর", "গ্যাস্ট্রিক", "বুকে ব্যথা"];
   const ok = terms.filter(t => {
@@ -166,7 +166,7 @@ function currentHash() {
 function setHash(h) {
   try {
     history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
-  } catch (_) { /* file:// or sandbox — ignore */ }
+  } catch (_) { /* file:// or sandbox - ignore */ }
 }
 function applyHash() {
   const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
@@ -222,7 +222,7 @@ function runSearch(q) {
 function renderSearchResults({ diseases, doctors, depts }, q) {
   if (!diseases.length && !doctors.length && !depts.length) {
     els.searchResults.innerHTML =
-      `<div class="sr-empty">"<strong>${esc(q)}</strong>" — কোনো ফলাফল পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>`;
+      `<div class="sr-empty">"<strong>${esc(q)}</strong>" - কোনো ফলাফল পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>`;
     els.searchResults.classList.add("open");
     return;
   }
@@ -288,7 +288,7 @@ function selectBodyPart(partId, opts = {}) {
     diseases, showDept: true,
     emptyText: "এই অংশে কোনো রোগের তথ্য নেই।",
   });
-  renderDoctorPanel(`${part.name} — সংশ্লিষ্ট ডাক্তার`, getDoctorsForPart(partId));
+  renderDoctorPanel(`${part.name} - সংশ্লিষ্ট ডাক্তার`, getDoctorsForPart(partId));
   els.diseaseDetail.classList.remove("visible");
 
   setHash(currentHash());
@@ -314,7 +314,7 @@ function selectDepartment(deptId, opts = {}) {
     diseases, showDept: false,
     emptyText: "এই বিভাগের রোগের তথ্য এখনো যোগ করা হয়নি।",
   });
-  renderDoctorPanel(`${dept.name} — ডাক্তারগণ`, doctors);
+  renderDoctorPanel(`${dept.name} - ডাক্তারগণ`, doctors);
   els.diseaseDetail.classList.remove("visible");
 
   setHash(currentHash());
@@ -347,7 +347,7 @@ function renderInfoPanel({ iconHTML, title, sub, crumb, listTitle, diseases, sho
 }
 
 function breadcrumb(trail) {
-  // trail: [{label, act?, id?}] — last item is the current page
+  // trail: [{label, act?, id?}] - last item is the current page
   const parts = [`<span class="bc-item" data-act="home">${ICON.home.replace("<svg", '<svg style="width:14px;height:14px;vertical-align:-2px;color:inherit"')} হোম</span>`];
   trail.forEach((t, i) => {
     parts.push(ICON.right);
@@ -398,7 +398,7 @@ function showDiseaseDetail(diseaseId, opts = {}) {
   document.querySelectorAll(".disease-card").forEach(c =>
     c.classList.toggle("active", c.dataset.id === diseaseId));
 
-  renderDoctorPanel(`"${disease.name}" — চিকিৎসাকারী ডাক্তার`, doctors);
+  renderDoctorPanel(`"${disease.name}" - চিকিৎসাকারী ডাক্তার`, doctors);
 
   setHash(currentHash());
   if (!opts.noScroll) scrollToEl(els.diseaseDetail);
@@ -409,9 +409,9 @@ function goBackFromDisease() {
   els.diseaseDetail.classList.remove("visible");
   document.querySelectorAll(".disease-card").forEach(c => c.classList.remove("active"));
   if (state.part) {
-    renderDoctorPanel(`${DB.partMap[state.part].name} — সংশ্লিষ্ট ডাক্তার`, getDoctorsForPart(state.part));
+    renderDoctorPanel(`${DB.partMap[state.part].name} - সংশ্লিষ্ট ডাক্তার`, getDoctorsForPart(state.part));
   } else if (state.dept) {
-    renderDoctorPanel(`${DB.deptMap[state.dept].name} — ডাক্তারগণ`, DB.doctorsByDept[state.dept] || []);
+    renderDoctorPanel(`${DB.deptMap[state.dept].name} - ডাক্তারগণ`, DB.doctorsByDept[state.dept] || []);
   }
   setHash(currentHash());
   scrollToEl(els.infoPanel);
@@ -459,7 +459,7 @@ function renderDoctorCard(doc) {
         <div class="doc-tags">${depts.map(d => `<span class="doc-dept-tag">${d.name}</span>`).join("")}</div>
         ${sched}
         <div class="doc-room">
-          <span>কক্ষ <b>${doc.chamber || "—"}</b></span>
+          <span>কক্ষ <b>${doc.chamber || "-"}</b></span>
           <span class="doc-view">বিস্তারিত ${ICON.right}</span>
         </div>
       </div>
@@ -515,7 +515,7 @@ function openDoctorProfile(docId) {
         <div class="pm-section-title">বিভাগ ও কক্ষ</div>
         <div class="pm-chip-row">
           ${depts.length ? depts.map(d => `<span class="pm-dept-badge">${d.name}</span>`).join("") : `<span class="pm-dept-badge">বিভাগ নির্ধারিত নয়</span>`}
-          <span class="pm-room">${ICON.pin} কক্ষ ${doc.chamber || "—"}</span>
+          <span class="pm-room">${ICON.pin} কক্ষ ${doc.chamber || "-"}</span>
         </div>
       </div>
 
