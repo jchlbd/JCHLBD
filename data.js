@@ -95,7 +95,7 @@ const DOCTORS = [
   {
     "id": "d02",
     "name": "ডাঃ মোহাম্মদ শফিকুল্লাহ আকবর",
-    "photo": "assests/d02.png",
+    "photo": "assests/d02.jpg",
     "designation": "সহযোগী অধ্যাপক (মেডিসিন)",
     "departments": [
       "medicine"
@@ -153,7 +153,7 @@ const DOCTORS = [
   {
     "id": "d03",
     "name": "ডাঃ মোঃ হারুন-অর-রশিদ",
-    "photo": "assests/d03.png",
+    "photo": "assests/d03.jpg",
     "designation": "সহকারী অধ্যাপক (ইএনটি)",
     "departments": [
       "ent"
@@ -209,7 +209,7 @@ const DOCTORS = [
   {
     "id": "d04",
     "name": "ডাঃ ইসরাত জাহান চৌধুরী",
-    "photo": "assests/d04.png",
+    "photo": "assests/d04.jpg",
     "designation": "চর্ম, এলার্জি ও যৌন রোগ বিশেষজ্ঞ",
     "departments": [
       "dermo"
@@ -439,7 +439,7 @@ const DOCTORS = [
   {
     "id": "d06",
     "name": "ডাঃ মোঃ মুর্শিদুল হক",
-    "photo": "assests/d06.png",
+    "photo": "assests/d06.jpg",
     "designation": "সহকারী অধ্যাপক (অর্থো-সার্জারি)",
     "departments": [
       "ortho"
@@ -579,7 +579,7 @@ const DOCTORS = [
   {
     "id": "d07",
     "name": "ডাঃ মোঃ মঞ্জুরুল হক",
-    "photo": "assests/d07.png",
+    "photo": "assests/d07.jpg",
     "designation": "সহকারী অধ্যাপক (গ্যাস্ট্রোএন্টারোলজি)",
     "departments": [
       "gastro"
@@ -723,7 +723,7 @@ const DOCTORS = [
   {
     "id": "d08",
     "name": "ডাঃ মোঃ ফজলুল কারীম",
-    "photo": "assests/d08.png",
+    "photo": "assests/d08.jpg",
     "designation": "সহযোগী অধ্যাপক (কার্ডিওলজি)",
     "departments": [
       "cardio"
@@ -853,7 +853,7 @@ const DOCTORS = [
   {
     "id": "d09",
     "name": "ডাঃ আঞ্জুমান আরা",
-    "photo": "assests/d09.png",
+    "photo": "assests/d09.jpg",
     "designation": "সহকারী অধ্যাপক",
     "departments": [
       "pediatric"
@@ -907,7 +907,7 @@ const DOCTORS = [
   {
     "id": "d10",
     "name": "ডাঃ মোঃ তাজুল ইসলাম",
-    "photo": "assests/d10.png",
+    "photo": "assests/d10.jpg",
     "designation": "সহযোগী অধ্যাপক (শিশু)",
     "departments": [
       "pediatric"
@@ -965,7 +965,7 @@ const DOCTORS = [
   {
     "id": "d11",
     "name": "ডাঃ মুহাম্মদ মাহমুদুল হাসান (বিপ্লব)",
-    "photo": "assests/d11.png",
+    "photo": "assests/d11.jpg",
     "designation": "সহকারী অধ্যাপক (রেসপিরেটরী মেডিসিন)",
     "departments": [
       "pulmo"
@@ -1009,9 +1009,11 @@ const DOCTORS = [
   {
     "id": "d12",
     "name": "ডাঃ এস ডি তিথি",
-    "photo": "assests/d12.png",
+    "photo": "assests/d12.jpg",
     "designation": "ওরাল এন্ড মেক্সিলোফেসিয়াল সার্জন",
-    "departments": "dental",
+    "departments": [
+      "dental"
+    ],
     "degrees": "বিডিএস, পিজিটি (কনজারভেটিভ বিএসএমএমইউ)\nপিজিটি (ওরাল এন্ড মেক্সিলোফেসিয়াল সার্জন)\nসিপিআর (ঢাকা মেডিকেল কলেজ হাসপাতাল)\nওরাল এন্ড মেক্সিলোফেসিয়াল সার্জন",
     "diseases": [
       "dis59",
@@ -1105,7 +1107,7 @@ const DOCTORS = [
   {
     "id": "d14",
     "name": "ডাঃ মোঃ ইসমাইল হোসেন",
-    "photo": "assests/d14.png",
+    "photo": "assests/d14.jpg",
     "designation": "সিনিয়র কনসালটেন্ট (চর্ম ও যৌন)",
     "departments": [
       "dermo"
@@ -1217,7 +1219,7 @@ const DOCTORS = [
   {
     "id": "d16",
     "name": "ডাঃ পলাশ দত্ত",
-    "photo": "assests/d16.png",
+    "photo": "assests/d16.jpg",
     "designation": "মেডিসিন, কিডনি রোগ বিশেষজ্ঞ ও ডায়াবেটোলজিস্ট",
     "departments": [
       "nephro"
@@ -1266,7 +1268,7 @@ const DOCTORS = [
   {
     "id": "d17",
     "name": "ডাঃ মাহফুজ আলম খান (রাতুল)",
-    "photo": "assests/d17.png",
+    "photo": "assests/d17.jpg",
     "designation": "সহকারী অধ্যাপক (শিশু সার্জারি)",
     "departments": [
       "child-surgery"
@@ -1515,7 +1517,7 @@ const DOCTORS = [
   {
     "id": "d21",
     "name": "ডাঃ জি ডি মন্ডল",
-    "photo": "assests/d21.png",
+    "photo": "assests/d21.jpg",
     "designation": "সহযোগী অধ্যাপক (নিউরোলজি)",
     "departments": [
       "neuro"
@@ -1569,7 +1571,7 @@ const DOCTORS = [
   {
     "id": "d22",
     "name": "ডাঃ মোঃ শফিউল আলম বাবুল",
-    "photo": "assests/d22.png",
+    "photo": "assests/d22.jpg",
     "designation": "সহকারী অধ্যাপক (ইউরোলজি)",
     "departments": [
       "uro"
@@ -1763,7 +1765,7 @@ const DOCTORS = [
   {
     "id": "d24",
     "name": "অধ্যাপক ডাঃ শেখ মুহাম্মদ আলী ইমাম",
-    "photo": "assests/d24.png",
+    "photo": "assests/d24.jpg",
     "designation": "অধ্যাপক ও বিভাগীয় প্রধান - মনোরোগ বিভাগ",
     "departments": [
       "psychiatry"
@@ -2043,7 +2045,7 @@ const DOCTORS = [
   {
     "id": "d30",
     "name": "ডাঃ মোঃ মাইনুল ইসলাম",
-    "photo": "assests/d30.png",
+    "photo": "assests/d30.jpg",
     "designation": "কনসালটেন্ট (মেডিসিন)",
     "departments": [
       "medicine"
@@ -2092,7 +2094,7 @@ const DOCTORS = [
   {
     "id": "d31",
     "name": "ডাঃ মোঃ ফেরদৌসুর রহমান আল-মাহমুদ",
-    "photo": "assests/d31.png",
+    "photo": "assests/d31.jpg",
     "designation": "বাত, ব্যথা, প্যারালাইসিস ও রিউম্যাটোলজী বিশেষজ্ঞ",
     "departments": [
       "physical-medicine"
@@ -2246,7 +2248,7 @@ const DOCTORS = [
   {
     "id": "d33",
     "name": "ডাঃ আসমা লাবণী",
-    "photo": "assests/d33.png",
+    "photo": "assests/d33.jpg",
     "designation": "নবজাতক ও শিশু বিশেষজ্ঞ",
     "departments": [
       "pediatric"
@@ -2300,7 +2302,7 @@ const DOCTORS = [
   {
     "id": "d34",
     "name": "ডাঃ মোহাম্মদ আহমাদুর রহমান",
-    "photo": "assests/d34.png",
+    "photo": "assests/d34.jpg",
     "designation": "সহযোগী অধ্যাপক",
     "departments": [
       "pediatric"
@@ -2358,7 +2360,7 @@ const DOCTORS = [
   {
     "id": "d35",
     "name": "ডাঃ মোঃ রবিউল ইসলাম রনি",
-    "photo": "assests/d35.png",
+    "photo": "assests/d35.jpg",
     "designation": "সহকারী অধ্যাপক (ইএনটি)",
     "departments": [
       "ent"
@@ -2410,7 +2412,7 @@ const DOCTORS = [
   {
     "id": "d36",
     "name": "ডাঃ সুবীর গুপ্ত",
-    "photo": "assests/d36.png",
+    "photo": "assests/d36.jpg",
     "designation": "নাক-কান-গলা বিশেষজ্ঞ ও সার্জন",
     "departments": [
       "ent"
@@ -2517,7 +2519,7 @@ const DOCTORS = [
   {
     "id": "d38",
     "name": "ডাঃ শিরীন সুলতানা",
-    "photo": "assests/d38.png",
+    "photo": "assests/d38.jpg",
     "designation": "রেডিওলজি এন্ড ইমেজিং বিশেষজ্ঞ",
     "departments": [
       "radiology"
@@ -2557,7 +2559,7 @@ const DOCTORS = [
   {
     "id": "d39",
     "name": "ডাঃ মোহাম্মদ মাহমুদুর রহমান",
-    "photo": "assests/d39.png",
+    "photo": "assests/d39.jpg",
     "designation": "ক্যান্সার রোগ বিশেষজ্ঞ",
     "departments": [
       "oncology"
@@ -2765,7 +2767,7 @@ const DOCTORS = [
         "time": "বিকাল ৩ টা - রাত ৮ টা পর্যন্ত"
       }
     ],
-    "chamber": "",
+    "chamber": "২১৫",
     "visitFee": {
       "new": "",
       "old": "",
@@ -2788,7 +2790,7 @@ const DOCTORS = [
         "time": "বিকাল ৩ টা - রাত ৮ টা পর্যন্ত"
       }
     ],
-    "chamber": "",
+    "chamber": "২১৫",
     "visitFee": {
       "new": "",
       "old": "",
@@ -2811,7 +2813,7 @@ const DOCTORS = [
         "time": "বিকাল ৫ টা - রাত ৮ টা পর্যন্ত"
       }
     ],
-    "chamber": "",
+    "chamber": "২১৮",
     "visitFee": {
       "new": "৮০০",
       "old": "৫০০",
