@@ -2812,7 +2812,8 @@ const DOCTORS = [
       "new": "৮০০",
       "old": "৫০০",
       "note": "বি: দ্র: ৩ মাস পর পুরাতন রোগী নতুন হিসেবে গণ্য হবে।"
-    }
+    },
+    "profileUrl": "https://jchlbd.com/doctors/dt-zahida-sultana;doctorNo=1213"
   }
 ];
 
