@@ -1,5 +1,5 @@
 // ============================================================
-//  data.js - MediMap Admin দিয়ে তৈরি। সরাসরি এডিট করলেও চলবে।
+//  data.js — MediMap Admin দিয়ে তৈরি। সরাসরি এডিট করলেও চলবে।
 // ============================================================
 
 const HOSPITAL = {
@@ -33,10 +33,10 @@ const DEPARTMENTS = [
   {"id":"psychiatry","name":"মানসিক রোগ","icon":""},
   {"id":"surgery","name":"সার্জারি","icon":""},
   {"id":"thyroid","name":"থাইরয়েড","icon":""},
-  {"id":"pathology","name":"প্যাথলজি","icon":""},
-  {"id":"microbiology","name":"মাইক্রোবায়োলজি","icon":""},
+  {"id":"pathology","name":"প্যাথলজি","icon":"","testOnly":true},
+  {"id":"microbiology","name":"মাইক্রোবায়োলজি","icon":"","testOnly":true},
   {"id":"nutrition","name":"নিউট্রিশন অ্যান্ড ডায়েটেটিক্স","icon":""},
-  {"id":"radiology","name":"রেডিওলজি","icon":""}
+  {"id":"radiology","name":"রেডিওলজি","icon":"","testOnly":true}
 ];
 
 const DOCTORS = [
