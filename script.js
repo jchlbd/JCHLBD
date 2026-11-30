@@ -527,8 +527,6 @@ function openDoctorProfile(docId) {
         </table>
       </div>
 
-      ${feeHTML ? `<div class="pm-section"><div class="pm-section-title">ভিজিট ফি</div>${feeHTML}</div>` : ""}
-
       ${diseases.length ? `
       <div class="pm-section">
         <div class="pm-section-title">চিকিৎসাযোগ্য রোগসমূহ (${diseases.length}টি)</div>
@@ -536,6 +534,8 @@ function openDoctorProfile(docId) {
           ${diseases.map(d => `<button class="pm-disease-tag" data-act="disease" data-id="${d.id}" title="${esc(d.nameEn)}">${d.name}</button>`).join("")}
         </div>
       </div>` : ""}
+
+      ${feeHTML ? `<div class="pm-section"><div class="pm-section-title">ভিজিট ফি</div>${feeHTML}</div>` : ""}
 
       ${testsHTML ? `<div class="pm-section"><div class="pm-section-title">${testOnly ? "যেসব টেস্ট করা হয়" : "টেস্টসমূহ ও মূল্য"}</div>${testsHTML}</div>` : ""}
 
