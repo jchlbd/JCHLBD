@@ -11,60 +11,8 @@
 // ============================================================
 "use strict";
 
-// ── Doctor profile links (main website) ──────────────────────
-// প্রতিটি ডাক্তারের আলাদা লিংক এখানে বসান: ডাক্তারের id → লিংক
-// (অথবা data.js এ ডাক্তারের অবজেক্টে  profileUrl: "https://..."  লিখলেও চলবে)
-// লিংক না দিলে নিচের ডিফল্ট appointment পেজে যাবে।
-const DEFAULT_APPOINTMENT_URL = "https://jchlbd.com/doctors";
-const DOCTOR_LINKS = {
-  "d01": "https://jchlbd.com/doctors/prof-dr-khaja-masum-kobir;doctorNo=109",
-  "d02": "https://jchlbd.com/doctors/dr-mohammad-shafiqullah-akber;doctorNo=117",
-  "d03": "https://jchlbd.com/doctors/dr-md-harun-or-rashid;doctorNo=123",
-  "d04": "https://jchlbd.com/doctors/dr-israt-jahan-chowdhury;doctorNo=108",
-  "d05": "https://jchlbd.com/doctors/dr-asma-sarkar-shuchona;doctorNo=101",
-  "d06": "https://jchlbd.com/doctors/dr-md-murshidul-haque;doctorNo=114",
-  "d07": "https://jchlbd.com/doctors/dr-md-manjurul-haque;doctorNo=121",
-  "d08": "https://jchlbd.com/doctors/dr-md-fazlul-karim;doctorNo=116",
-  "d09": "https://jchlbd.com/doctors/dr-anjuman-ara;doctorNo=105",
-  "d10": "https://jchlbd.com/doctors/dr-md-tazul-islam;doctorNo=103",
-  "d11": "https://jchlbd.com/doctors/dr-md-mahmudul-hasan-biplob;doctorNo=122",
-  "d12": "https://jchlbd.com/doctors/dr-s-d-tithi;doctorNo=125",
-  "d13": "https://jchlbd.com/doctors/dr-sadikur-rahman-jamil;doctorNo=128",
-  "d14": "https://jchlbd.com/doctors/dr-md-ismail-hossen;doctorNo=107",
-  "d15": "https://jchlbd.com/doctors/dr-nazmus-sadat;doctorNo=410",
-  "d16": "https://jchlbd.com/doctors/dr-polash-datta;doctorNo=127",
-  "d17": "https://jchlbd.com/doctors/dr-mahfuz-alam-khan-ratul;doctorNo=729",
-  "d18": "https://jchlbd.com/doctors/prof-dr-md-golam-robbani;doctorNo=118",
-  //"d19": "https://jchlbd.com/doctors",
-  "d20": "https://jchlbd.com/doctors/dr-abdullah-al-ragib;doctorNo=126",
-  "d21": "https://jchlbd.com/doctors/dr-g-d-mondol;doctorNo=119",
-  "d22": "https://jchlbd.com/doctors/dr-md-shafiul-alam-babul;doctorNo=110",
-  "d23": "https://jchlbd.com/doctors/dr-md-aminul-islam;doctorNo=113",
-  "d24": "https://jchlbd.com/doctors/prof-dr-sheikh-mohammad-ali-imam;doctorNo=900",
-  //"d25": "https://jchlbd.com/doctors",
-  "d26": "https://jchlbd.com/doctors/dr-ahmad-ali-akand;doctorNo=911",
-  //"d27": "https://jchlbd.com/doctors",
-  //"d28": "https://jchlbd.com/doctors",
-  //"d29": "https://jchlbd.com/doctors",
-  "d30": "https://jchlbd.com/doctors/dr-md-mynul-islam;doctorNo=1101",
-  "d31": "https://jchlbd.com/doctors/dr-ferdousur-rahman-almahmud;doctorNo=1107",
-  "d32": "https://jchlbd.com/doctors",
-  "d33": "https://jchlbd.com/doctors/dr-asma-labony;doctorNo=1215",
-  "d34": "https://jchlbd.com/doctors/dr-mohammad-ahmadur-rahman;doctorNo=104",
-  "d35": "https://jchlbd.com/doctors/dr-md-robiul-islam-roni;doctorNo=1214",
-  "d36": "https://jchlbd.com/doctors/dr-subir-gupta;doctorNo=1174",
-  "d37": "https://jchlbd.com/doctors/dr-hasanul-bari-shisir;doctorNo=111",
-  "d32": "https://jchlbd.com/doctors",
-  "d39": "https://jchlbd.com/doctors/dr-mohammad-mahmudur-rahman;doctorNo=1187",
-  "d32": "https://jchlbd.com/doctors",
-  "d32": "https://jchlbd.com/doctors",
-};
-function doctorLink(doc) {
-  return doc.profileUrl || DOCTOR_LINKS[doc.id] || DEFAULT_APPOINTMENT_URL;
-}
-
 // ── State ────────────────────────────────────────────────────
-const state = { part: null, dept: null, disease: null, search: null };
+const state = { part: null, dept: null, disease: null };
 
 let DB;            // lookup maps from data.js → buildLookups()
 const els = {};    // cached DOM refs
@@ -86,6 +34,8 @@ const ICON = {
 
 // ── Init ─────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
+  // Doctors switched off in the admin panel (active: false) are hidden everywhere
+  for (let i = DOCTORS.length - 1; i >= 0; i--) if (DOCTORS[i].active === false) DOCTORS.splice(i, 1);
   DB = buildLookups();
   cacheEls();
   buildBodyPartsGrid();
@@ -173,13 +123,13 @@ function bindEvents() {
     const chip = e.target.closest(".suggest-chip");
     if (!chip) return;
     els.searchInput.value = chip.dataset.term;
-    els.searchClear.classList.add("visible");
-    showSearchResults(chip.dataset.term);
+    els.searchInput.focus();
+    onSearchInput();
   });
 
   // One delegated handler for every [data-act] element on the page
   document.addEventListener("click", e => {
-    if (!e.target.closest(".search-wrap") && !e.target.closest(".suggest-chip")) closeSearch();
+    if (!e.target.closest(".search-wrap")) closeSearch();
 
     if (e.target === els.profileOverlay) { closeProfile(); return; }
 
@@ -234,77 +184,39 @@ function onSearchInput() {
   const q = els.searchInput.value.trim();
   els.searchClear.classList.toggle("visible", q.length > 0);
   if (!q) { closeSearch(); return; }
-  let res;
-  try { res = runSearch(q); }
-  catch (err) { console.error("MediMap search error:", err); res = { diseases: [], doctors: [], depts: [] }; }
-  renderSearchResults(res, q);
+  renderSearchResults(runSearch(q), q);
 }
 
 function onSearchKey(e) {
-  if (e.key === "Enter") {
-    const q = els.searchInput.value.trim();
-    const focused = els.searchResults.querySelector(".sr-item.focus");
-    e.preventDefault();
-    if (focused) { focused.click(); return; }
-    if (q) showSearchResults(q);
-    return;
-  }
   const items = [...els.searchResults.querySelectorAll(".sr-item")];
   if (!items.length || !els.searchResults.classList.contains("open")) return;
   let i = items.findIndex(x => x.classList.contains("focus"));
   if (e.key === "ArrowDown") { e.preventDefault(); i = (i + 1) % items.length; }
   else if (e.key === "ArrowUp") { e.preventDefault(); i = (i - 1 + items.length) % items.length; }
+  else if (e.key === "Enter") { e.preventDefault(); items[i >= 0 ? i : 0].click(); return; }
   else return;
   items.forEach(x => x.classList.remove("focus"));
   items[i].classList.add("focus");
   items[i].scrollIntoView({ block: "nearest" });
 }
 
-// Normalise text so Bangla typed with different keyboards (Avro, Bijoy, phone…)
-// still matches the data: NFC, য়/ড়/ঢ় variants, zero-width chars, case, spaces.
-function norm(v) {
-  return String(v == null ? "" : v)
-    .normalize("NFC")
-    .replace(/\u09DF/g, "\u09AF\u09BC")   // য় (single code point) → য + নুক্তা
-    .replace(/\u09DC/g, "\u09A1\u09BC")   // ড়
-    .replace(/\u09DD/g, "\u09A2\u09BC")   // ঢ়
-    .replace(/[\u200B-\u200D\uFEFF]/g, "") // ZWSP / ZWNJ / ZWJ
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
+function runSearch(q) {
+  const lq = q.toLowerCase();
+  const diseases = DISEASES.filter(d =>
+    d.name.includes(q) || d.nameEn.toLowerCase().includes(lq) ||
+    d.keywords.some(k => k.toLowerCase().includes(lq))
+  ).slice(0, 6);
 
-// Every word typed must be found somewhere in the item's searchable text
-function matches(tokens, haystack) {
-  return tokens.every(t => haystack.includes(t));
-}
-
-function runSearch(q, all) {
-  const tokens = norm(q).split(" ").filter(Boolean);
-  if (!tokens.length) return { diseases: [], doctors: [], depts: [] };
-
-  const diseases = DISEASES.filter(d => {
-    const part = DB.partMap[d.bodyPart];
-    const dept = DB.deptMap[d.department];
-    return matches(tokens, norm([
-      d.name, d.nameEn, (d.keywords || []).join(" "),
-      part ? part.name : "", dept ? dept.name : "",
-    ].join(" ")));
-  });
-
-  const doctors = DOCTORS.filter(d => {
-    const depts = toArray(d.departments).map(id => DB.deptMap[id]).filter(Boolean).map(x => x.name).join(" ");
-    return matches(tokens, norm([
-      d.name, d.designation, d.degrees, d.chamber, depts,
-    ].join(" ")));
-  });
+  const doctors = DOCTORS.filter(d =>
+    d.name.includes(q) || d.designation.toLowerCase().includes(lq) ||
+    d.degrees.toLowerCase().includes(lq)
+  ).slice(0, 4);
 
   const depts = DEPARTMENTS.filter(d =>
-    matches(tokens, norm([d.name, d.id, d.nameEn].join(" ")))
-  );
+    d.name.includes(q) || d.id.toLowerCase().includes(lq)
+  ).slice(0, 4);
 
-  if (all) return { diseases, doctors, depts };
-  return { diseases: diseases.slice(0, 6), doctors: doctors.slice(0, 4), depts: depts.slice(0, 4) };
+  return { diseases, doctors, depts };
 }
 
 function renderSearchResults({ diseases, doctors, depts }, q) {
@@ -325,7 +237,7 @@ function renderSearchResults({ diseases, doctors, depts }, q) {
     html += `<div class="sr-section-label">রোগ / লক্ষণ</div>`;
     diseases.forEach(d => {
       const dept = DB.deptMap[d.department];
-      html += row("disease", d.id, ICON.pulse, d.name, `${dept ? dept.name : ""}${d.nameEn ? " · " + d.nameEn : ""}`);
+      html += row("disease", d.id, ICON.pulse, d.name, `${dept ? dept.name : ""} · ${d.nameEn}`);
     });
   }
   if (doctors.length) {
@@ -357,44 +269,11 @@ function renderSearchResults({ diseases, doctors, depts }, q) {
 
 function closeSearch() { els.searchResults.classList.remove("open"); }
 
-// Full results view (chip click / Enter key)
-function showSearchResults(q, opts = {}) {
-  q = (q || "").trim();
-  if (!q) return;
-  closeSearch();
-  els.searchInput.blur();
-  const { diseases, doctors, depts } = runSearch(q, true);
-
-  if (!diseases.length && !doctors.length && depts.length === 1) { selectDepartment(depts[0].id); return; }
-
-  state.part = null; state.dept = null; state.disease = null; state.search = q;
-  markActive();
-
-  const deptChips = depts.length
-    ? `<div class="section-title">বিভাগ</div><div class="cats-grid" style="margin-bottom:18px">${depts.map(d => `<button class="cat-chip" data-act="dept" data-id="${d.id}">${d.name}</button>`).join("")}</div>`
-    : "";
-
-  renderInfoPanel({
-    iconHTML: ICON.pulse,
-    title: `"${esc(q)}" — অনুসন্ধানের ফলাফল`,
-    sub: `${diseases.length}টি রোগ  ·  ${doctors.length} জন ডাক্তার`,
-    crumb: "অনুসন্ধান",
-    listTitle: `সম্পর্কিত রোগসমূহ (${diseases.length})`,
-    diseases, showDept: true,
-    emptyText: "কোনো রোগ পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।",
-  });
-  if (deptChips) els.infoPanel.querySelector(".panel-body").insertAdjacentHTML("afterbegin", deptChips);
-  renderDoctorPanel(`"${esc(q)}" — সংশ্লিষ্ট ডাক্তার`, doctors);
-  els.diseaseDetail.classList.remove("visible");
-  setHash("");
-  if (!opts.noScroll) scrollToEl(els.infoPanel);
-}
-
 // ── BODY PART ────────────────────────────────────────────────
 function selectBodyPart(partId, opts = {}) {
   const part = DB.partMap[partId];
   if (!part) return;
-  state.part = partId; state.dept = null; state.disease = null; state.search = null;
+  state.part = partId; state.dept = null; state.disease = null;
   markActive();
 
   const depts = part.departments.map(id => DB.deptMap[id]).filter(Boolean);
@@ -420,7 +299,7 @@ function selectBodyPart(partId, opts = {}) {
 function selectDepartment(deptId, opts = {}) {
   const dept = DB.deptMap[deptId];
   if (!dept) return;
-  state.part = null; state.dept = deptId; state.disease = null; state.search = null;
+  state.part = null; state.dept = deptId; state.disease = null;
   markActive();
 
   const diseases = DB.diseasesByDept[deptId] || [];
@@ -485,7 +364,7 @@ function showDiseaseDetail(diseaseId, opts = {}) {
   if (!disease) return;
 
   // Opened from search / profile with no list on screen → show its department first
-  if (!state.part && !state.dept && !state.search) selectDepartment(disease.department, { noScroll: true });
+  if (!state.part && !state.dept) selectDepartment(disease.department, { noScroll: true });
 
   state.disease = diseaseId;
   const dept = DB.deptMap[disease.department];
@@ -494,7 +373,6 @@ function showDiseaseDetail(diseaseId, opts = {}) {
 
   const trail = [];
   if (state.part && DB.partMap[state.part]) trail.push({ label: DB.partMap[state.part].name, act: "part", id: state.part });
-  else if (state.search) trail.push({ label: "অনুসন্ধান", act: "back" });
   else if (dept) trail.push({ label: dept.name, act: "dept", id: dept.id });
   trail.push({ label: disease.name });
 
@@ -534,8 +412,6 @@ function goBackFromDisease() {
     renderDoctorPanel(`${DB.partMap[state.part].name} — সংশ্লিষ্ট ডাক্তার`, getDoctorsForPart(state.part));
   } else if (state.dept) {
     renderDoctorPanel(`${DB.deptMap[state.dept].name} — ডাক্তারগণ`, DB.doctorsByDept[state.dept] || []);
-  } else if (state.search) {
-    showSearchResults(state.search); return;
   }
   setHash(currentHash());
   scrollToEl(els.infoPanel);
@@ -597,6 +473,10 @@ function openDoctorProfile(docId) {
   const depts = toArray(doc.departments).map(id => DB.deptMap[id]).filter(Boolean);
   const diseases = (doc.diseases || []).map(id => DB.diseaseMap[id]).filter(Boolean);
 
+  // Departments flagged "testOnly" (radiology, pathology, …): no consultation → no fee, no serial button
+  const testOnly = depts.length > 0 && depts.every(d => d.testOnly);
+  const profileLink = /^https?:\/\//i.test(doc.profileUrl || "") ? doc.profileUrl : "https://jchlbd.com/appointment";
+
   const schedRows = (doc.schedule || []).map(s =>
     `<tr><td class="t-strong">${s.day}</td><td>${s.time}</td></tr>`).join("");
 
@@ -608,7 +488,7 @@ function openDoctorProfile(docId) {
     : "";
 
   let feeHTML = "";
-  if (doc.visitFee) {
+  if (doc.visitFee && !testOnly) {
     feeHTML = typeof doc.visitFee === "object"
       ? `<div class="pm-visit-fee-wrap">
            <div class="pm-visit-row pm-visit-new"><span class="pm-visit-type">নতুন রোগী</span><span class="pm-visit-price">৳ ${doc.visitFee.new}</span></div>
@@ -640,12 +520,14 @@ function openDoctorProfile(docId) {
       </div>
 
       <div class="pm-section">
-        <div class="pm-section-title">চেম্বার সময়সূচি</div>
+        <div class="pm-section-title">${testOnly ? "সময়সূচি" : "চেম্বার সময়সূচি"}</div>
         <table class="pm-table">
           <thead><tr><th>বার</th><th>সময়</th></tr></thead>
           <tbody>${schedRows}</tbody>
         </table>
       </div>
+
+      ${feeHTML ? `<div class="pm-section"><div class="pm-section-title">ভিজিট ফি</div>${feeHTML}</div>` : ""}
 
       ${diseases.length ? `
       <div class="pm-section">
@@ -655,13 +537,11 @@ function openDoctorProfile(docId) {
         </div>
       </div>` : ""}
 
-      ${testsHTML ? `<div class="pm-section"><div class="pm-section-title">টেস্টসমূহ ও মূল্য</div>${testsHTML}</div>` : ""}
+      ${testsHTML ? `<div class="pm-section"><div class="pm-section-title">${testOnly ? "যেসব টেস্ট করা হয়" : "টেস্টসমূহ ও মূল্য"}</div>${testsHTML}</div>` : ""}
 
-      ${feeHTML ? `<div class="pm-section"><div class="pm-section-title">ভিজিট ফি</div>${feeHTML}</div>` : ""}
-      
-      <a class="pm-appointment-btn" href="${esc(doctorLink(doc))}" target="_blank" rel="noopener noreferrer">
+      ${testOnly ? "" : `<a class="pm-appointment-btn" href="${esc(profileLink)}" target="_blank" rel="noopener noreferrer">
         ${ICON.calendar} সিরিয়াল নিন
-      </a>
+      </a>`}
     </div>`;
 
   els.profileOverlay.classList.add("open");
@@ -679,7 +559,7 @@ function closeProfile(keepHash) {
 
 // ── WELCOME ──────────────────────────────────────────────────
 function showWelcome(initial) {
-  state.part = state.dept = state.disease = state.search = null;
+  state.part = state.dept = state.disease = null;
   markActive();
   els.infoPanel.classList.remove("visible");
   els.doctorPanel.classList.remove("visible");
@@ -706,7 +586,7 @@ function avatarHTML(doc, large) {
             onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${initial}'}))">`;
 }
 
-function toArray(v) { return Array.isArray(v) ? v : (v == null ? [] : [v]); }
+function toArray(v) { return Array.isArray(v) ? v : [v]; }
 
 function esc(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
