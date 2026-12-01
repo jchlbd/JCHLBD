@@ -535,9 +535,9 @@ function openDoctorProfile(docId) {
         </div>
       </div>` : ""}
 
-      ${feeHTML ? `<div class="pm-section"><div class="pm-section-title">ভিজিট ফি</div>${feeHTML}</div>` : ""}
-
       ${testsHTML ? `<div class="pm-section"><div class="pm-section-title">${testOnly ? "যেসব টেস্ট করা হয়" : "টেস্টসমূহ ও মূল্য"}</div>${testsHTML}</div>` : ""}
+
+      ${feeHTML ? `<div class="pm-section"><div class="pm-section-title">ভিজিট ফি</div>${feeHTML}</div>` : ""}
 
       ${testOnly ? "" : `<a class="pm-appointment-btn" href="${esc(profileLink)}" target="_blank" rel="noopener noreferrer">
         ${ICON.calendar} সিরিয়াল নিন
