@@ -6,9 +6,9 @@
   <meta name="description" content="জামালপুর সেন্ট্রাল হাসপাতাল — MediMap: রোগ বা শরীরের অংশ অনুযায়ী সঠিক ডাক্তার খুঁজুন" />
   <meta name="theme-color" content="#1650b8" />
 
-  <title>MEDIMAP | JAMALPUR CENTRAL HOSPTIAL LTD.</title>
+  <title>MediMap | জামালপুর সেন্ট্রাল হাসপাতাল লিমিটেড</title>
 
-  <link rel="icon" type="image/png" href="assests/hospital_building_1.png" />
+  <link rel="icon" type="image/png" href="assests/hospital_building.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,8 @@
   <section id="hero" aria-label="MediMap">
     <div class="hero-decor" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1 class="sr-only">MediMap — রোগ বা শরীরের অংশ অনুযায়ী সঠিক ডাক্তার খুঁজুন</h1>
+      <h1 class="hero-title">MediMap</h1>
+      <p class="hero-sub">রোগ বা শরীরের অংশ অনুযায়ী সঠিক ডাক্তার খুঁজুন</p>
 
       <div class="search-wrap" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -103,7 +104,14 @@
     <div id="profile-modal"></div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <!-- ?v=<minute> : GitHub Pages caches files for ~10 min; this makes every minute a fresh URL,
+       so new admin-panel data (data.js) shows up right after the deploy finishes. -->
+  <script>
+    (function () {
+      var v = Math.floor(Date.now() / 60000);
+      document.write('<script src="data.js?v=' + v + '"><\/script>');
+      document.write('<script src="script.js?v=' + v + '"><\/script>');
+    })();
+  </script>
 </body>
 </html>

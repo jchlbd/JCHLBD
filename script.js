@@ -475,7 +475,12 @@ function openDoctorProfile(docId) {
 
   // Departments flagged "testOnly" (radiology, pathology, …): no consultation → no fee, no serial button
   const testOnly = depts.length > 0 && depts.every(d => d.testOnly);
-  const profileLink = /^https?:\/\//i.test(doc.profileUrl || "") ? doc.profileUrl : "https://jchlbd.com/appointment";
+  // Per-doctor profile page on the main website; falls back to the doctors list (never /appointment)
+  const rawLink = String(doc.profileUrl || "").trim();
+  const profileLink = /^https?:\/\//i.test(rawLink) ? rawLink
+    : /^\//.test(rawLink) ? "https://jchlbd.com" + rawLink
+    : /^(www\.)?jchlbd\.com\//i.test(rawLink) ? "https://" + rawLink
+    : "https://jchlbd.com/doctors";
 
   const schedRows = (doc.schedule || []).map(s =>
     `<tr><td class="t-strong">${s.day}</td><td>${s.time}</td></tr>`).join("");
